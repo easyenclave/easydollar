@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyDollar - USD-Native Programmable Money for Confidential Computing</title>
+    <meta name="description" content="The economic layer for confidential computing. Earn USD by providing TDX hardware. Pay for enclave compute. Program payments with Solidity.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">Easy<span>Dollar</span></a>
+            <div class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#evm">The EVM</a>
+                <a href="#crosschain">Cross-Chain</a>
+                <a href="#get-started">Get Started</a>
+                <a href="https://github.com/easyenclave/easydollar/blob/main/WHITEPAPER.md" target="_blank">Whitepaper</a>
+                <a href="https://github.com/easyenclave/easydollar" class="btn btn-primary">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>USD-Native Programmable Money<br>for <span>Confidential Computing</span></h1>
+            <p class="hero-subtitle">
+                Earn by providing TDX hardware. Pay for enclave compute.
+                Settle with smart contracts. All denominated in US dollars.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://github.com/easyenclave/easydollar/blob/main/WHITEPAPER.md" class="btn btn-primary btn-large">Read the Whitepaper</a>
+                <a href="#how-it-works" class="btn btn-secondary btn-large">How It Works</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p class="section-subtitle">Three roles, one economic loop</p>
+
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>Earn</h3>
+                    <p>Provide TDX hardware to the network. Pass attestation. Receive workloads. Earn USD per compute-hour.</p>
+                </div>
+                <div class="flow-arrow">&#8594;</div>
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h3>Pay</h3>
+                    <p>Fund your account with USD credits. Deploy apps to TDX enclaves. Metered billing for CPU, memory, GPU.</p>
+                </div>
+                <div class="flow-arrow">&#8594;</div>
+                <div class="flow-step">
+                    <div class="flow-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                            <line x1="14" y1="4" x2="10" y2="20"/>
+                        </svg>
+                    </div>
+                    <h3>Settle</h3>
+                    <p>Optional: deploy smart contracts to a USD-native EVM. Escrow, SLAs, and programmable payments in Solidity.</p>
+                </div>
+            </div>
+
+            <div class="roles-grid">
+                <div class="role-card">
+                    <h3>Agent Operators</h3>
+                    <p>Provide TDX compute to the network and get paid.</p>
+                    <ul>
+                        <li>Register your TDX machine as an EasyEnclave agent</li>
+                        <li>Attestation proves your hardware is genuine</li>
+                        <li>Receive workloads automatically from the control plane</li>
+                        <li>Earn $0.04/vCPU-hour, $0.005/GB-hour, $0.50/GPU-hour</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <h3>App Deployers</h3>
+                    <p>Deploy to TDX enclaves and pay only for what you use.</p>
+                    <ul>
+                        <li>Fund your account with USD credits</li>
+                        <li>Deploy apps through the EasyEnclave app store</li>
+                        <li>Metered billing every 5 minutes</li>
+                        <li>Budget caps, rate alerts, and auto-fund</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <h3>Contract Developers</h3>
+                    <p>Program payments with standard Solidity tooling.</p>
+                    <ul>
+                        <li>USD-native EVM &mdash; <code>msg.value</code> is in dollars</li>
+                        <li>Works with MetaMask, Hardhat, ethers.js</li>
+                        <li>Escrow, milestone payments, revenue sharing</li>
+                        <li>Cross-chain interop via native precompile</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The EVM -->
+    <section id="evm" class="evm-section">
+        <div class="container">
+            <h2>The EVM</h2>
+            <p class="section-subtitle">A USD-native Ethereum Virtual Machine running inside a TDX enclave</p>
+
+            <div class="evm-grid">
+                <div class="evm-features">
+                    <div class="evm-feature">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>USD-Native</h4>
+                            <p>No gas token. No speculation. The native unit is US dollars. Gas is priced in USD and paid from your EasyDollar balance.</p>
+                        </div>
+                    </div>
+                    <div class="evm-feature">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Attested Execution</h4>
+                            <p>The EVM runs inside a TDX enclave. Anyone can verify the code is correct by checking the attestation chain.</p>
+                        </div>
+                    </div>
+                    <div class="evm-feature">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"/>
+                                <polyline points="8 6 2 12 8 18"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Standard Tooling</h4>
+                            <p>MetaMask, Hardhat, ethers.js, Foundry &mdash; the entire Ethereum ecosystem works out of the box.</p>
+                        </div>
+                    </div>
+                    <div class="evm-feature">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Cross-Chain</h4>
+                            <p>Native precompile lets Solidity contracts read from and write to any EVM chain. The enclave is the trust anchor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="evm-code">
+                    <code>
+<span class="comment">// Escrow contract — USD-native</span>
+<span class="keyword">contract</span> <span class="type">Escrow</span> {
+    <span class="keyword">address</span> <span class="keyword">public</span> deployer;
+    <span class="keyword">address</span> <span class="keyword">public</span> agent;
+    <span class="keyword">uint256</span> <span class="keyword">public</span> amount;
+
+    <span class="keyword">constructor</span>(<span class="keyword">address</span> _agent)
+        <span class="keyword">payable</span> {
+        deployer = msg.sender;
+        agent = _agent;
+        amount = msg.value; <span class="comment">// USD</span>
+    }
+
+    <span class="keyword">function</span> <span class="type">release</span>() <span class="keyword">external</span> {
+        <span class="keyword">require</span>(
+            msg.sender == deployer
+        );
+        <span class="keyword">payable</span>(agent)
+            .transfer(amount);
+    }
+}
+                    </code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cross-Chain -->
+    <section id="crosschain" class="crosschain">
+        <div class="container">
+            <h2>Cross-Chain Vision</h2>
+            <p class="section-subtitle">Read from and write to any EVM chain, with hardware attestation as the trust anchor</p>
+
+            <div class="crosschain-diagram">
+<pre>
+  Ethereum         Arbitrum          Base           Polygon
+     \                |               |              /
+      \               |               |             /
+       \              |               |            /
+    ┌───────────────────────────────────────────────┐
+    │          EasyDollar EVM (TDX Enclave)         │
+    │                                               │
+    │    ICrossChain precompile at 0x...CC01        │
+    │    - readState(chainId, target, data)         │
+    │    - sendTransaction(chainId, target, ...)    │
+    │                                               │
+    │    Keys held in attested enclave memory       │
+    │    Signing logic verified by TDX attestation  │
+    └───────────────────────────────────────────────┘
+                         │
+                         │ backed by
+                         │
+    ┌───────────────────────────────────────────────┐
+    │        EasyEnclave Control Plane              │
+    │   Attested RPC discovery · Agent management   │
+    └───────────────────────────────────────────────┘
+</pre>
+            </div>
+
+            <div class="crosschain-features">
+                <div class="crosschain-feature">
+                    <h4>No Bridge Tokens</h4>
+                    <p>No wrapped assets, no validator sets, no multisigs. The TDX enclave holds keys and signs transactions directly.</p>
+                </div>
+                <div class="crosschain-feature">
+                    <h4>Attested RPC</h4>
+                    <p>External chain endpoints are discovered through EasyEnclave. If the RPC node runs in a TDX enclave, its responses are attested.</p>
+                </div>
+                <div class="crosschain-feature">
+                    <h4>Any EVM Chain</h4>
+                    <p>Ethereum, Arbitrum, Base, Optimism, Polygon, BNB Chain &mdash; any chain with a JSON-RPC interface.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Started -->
+    <section id="get-started" class="get-started">
+        <div class="container">
+            <h2>Get Started</h2>
+            <p class="section-subtitle">EasyDollar is under active development</p>
+
+            <div class="start-options">
+                <div class="start-option">
+                    <h3>Read the Whitepaper</h3>
+                    <p>Understand the economic model, architecture, and trust model behind EasyDollar.</p>
+                    <a href="https://github.com/easyenclave/easydollar/blob/main/WHITEPAPER.md" class="btn btn-primary">Whitepaper</a>
+                </div>
+                <div class="start-option">
+                    <h3>Run an Agent</h3>
+                    <p>Provide TDX hardware to the EasyEnclave network and start earning.</p>
+                    <a href="https://easyenclave.com/#run-agent" class="btn btn-secondary">EasyEnclave Docs</a>
+                </div>
+                <div class="start-option">
+                    <h3>Deploy an App</h3>
+                    <p>Publish your application to TDX enclaves through the EasyEnclave app store.</p>
+                    <a href="https://app.easyenclave.com" class="btn btn-secondary">Open App Store</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>EasyDollar</h3>
+                    <p>The economic layer for confidential computing.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Project</h4>
+                        <a href="https://github.com/easyenclave/easydollar/blob/main/WHITEPAPER.md">Whitepaper</a>
+                        <a href="https://github.com/easyenclave/easydollar">GitHub</a>
+                        <a href="https://app.easyenclave.com/docs">API Docs</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>EasyEnclave</h4>
+                        <a href="https://easyenclave.com">Website</a>
+                        <a href="https://app.easyenclave.com">App Store</a>
+                        <a href="https://github.com/easyenclave/easyenclave">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                EasyDollar &mdash; by the EasyEnclave team
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
